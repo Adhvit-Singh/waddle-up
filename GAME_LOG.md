@@ -9,11 +9,11 @@ Started as a faithful port (bugs included); since v0.2 it has its own fixes and 
 Deploy only after a local test.
 The Unity project (`D:\UNity GAymes\AR VR  SHITTT`) was only **read**, never modified.
 
-- Full design: [`docs/2026-11-17-waddle-up-web-design.md`](docs/2026-11-17-waddle-up-web-design.md)
-- Build plan: [`docs/superpowers/plans/2026-11-17-waddle-up-web-port.md`](docs/superpowers/plans/2026-11-17-waddle-up-web-port.md)
+- Full design: [`docs/design/2026-11-17-waddle-up-web-design.md`](docs/design/2026-11-17-waddle-up-web-design.md)
+- Build plan: [`docs/design/plans/2026-11-17-waddle-up-web-port.md`](docs/design/plans/2026-11-17-waddle-up-web-port.md)
 - Run / build / deploy instructions + "where do I change X": [`README.md`](README.md)
 - Plain-language list of every major update: [`CHANGELOG.md`](CHANGELOG.md) (current: **v0.8**)
-- Later designs: `docs/superpowers/specs/` (round 2 mountain/traps, round 3 fixes, wardrobe, roles)
+- Later designs: `docs/design/specs/` (round 2 mountain/traps, round 3 fixes, wardrobe, roles)
 
 ## How to run locally
 1. Open `D:\waddle-up-web` in VS Code (File → Open Folder).
@@ -59,7 +59,7 @@ tests/                      node --test unit tests (npm test)
 - **2026-11-17**: Approved packages installed in `D:\waddle-up-web\node_modules` (three 0.187.0, @dimforge/rapier3d-compat 0.21.0,
   vite 8.3.8, typescript 7.0.2, @types/three 0.187.0). The npm download cache is kept on D: too (`.npm-cache`, set via `.npmrc`).
   Git repo initialised. Read all 23 Unity scripts (~5,100 lines) and wrote the build plan:
-  `docs/superpowers/plans/2026-11-17-waddle-up-web-port.md` (8 tasks).
+  `docs/design/plans/2026-11-17-waddle-up-web-port.md` (8 tasks).
 - **2026-11-17**: Built the whole port on branch `web-port` (8 tasks, one commit each):
   1. Scaffold + core (Unity-style clock, coroutines, exact .NET RNG port: test values match .NET).
   2. Mountain generator (pure data). Test proves it matches the Unity mountain exactly.
@@ -89,7 +89,7 @@ tests/                      node --test unit tests (npm test)
      (also matches Unity's raw mouse delta) + `MouseSpikeFilter` that drops a single impossible jump (3 tests).
      Needs the user's confirmation, since headless browsers can't capture the mouse.
   Also fixed: menu subtitle "a penguin's worst day" was clipped off the left edge. Tests: 30/30.
-- **2026-11-18 (round 2, branch web-port)** — plan: `docs/superpowers/plans/2026-11-18-round2.md`
+- **2026-11-18 (round 2, branch web-port)** — plan: `docs/design/plans/2026-11-18-round2.md`
   - Bouncy ledges now bounce (landing overwrote the launch). e2e/bounce.mjs.
   - Traps: none on stage 1; 10%→45% chance per new ledge from stage 2; 4 s cooldown; never repeats at a ledge in one
     game; last game's (ledge, trap) pairs avoided (`wu_lasttraps`); Trapdoor → start of current stage.
@@ -105,7 +105,7 @@ tests/                      node --test unit tests (npm test)
     (ledge 259 sits 1.66 m / 1.88 m above ledges 248/247; 254 is 2.45 m above 241). Ask the user.
   - Final check done: all browser checks pass (bounce, 20 traps, dev menu, full summit flow), 50/50 unit tests,
     build scan proves no developer code ships (F8/F9/F10 all live in src/dev/, dev server only). README updated.
-- **2026-11-18 (round 3: play-test fixes)**: design `docs/superpowers/specs/2026-11-18-round3-fixes-design.md`
+- **2026-11-18 (round 3: play-test fixes)**: design `docs/design/specs/2026-11-18-round3-fixes-design.md`
   1. Fake summit no longer traps you inside the rising tier (round-2 taper had made the plateau narrower than the tier
      rising out of it). Tiers now 27.5 / 23→19 / 14.5→8.5; flag + cutscene spot in the middle of a ≥4.5 m free ring;
      crags on the rim edge. Unit test + e2e check that you stand on the plateau after each rise.
@@ -124,12 +124,12 @@ tests/                      node --test unit tests (npm test)
   share the rest. Control flips (inverted, mirrored, rotated 90°) last twice as long (24–36 s + up to 16 s higher up).
   Estimated traps per stage (14 landings, 1.5 s apart): stage 2 ≈ 3.3 (was 1.2), stage 10 ≈ 4.9 (was 2.4),
   stage 20 ≈ 6.4 (was 3.5). Tests 65/65; e2e traps/summits/pause pass.
-- **2026-11-18 (wardrobe)**: design `docs/superpowers/specs/2026-11-18-wardrobe-design.md`. WARDROBE button in the main
+- **2026-11-18 (wardrobe)**: design `docs/design/specs/2026-11-18-wardrobe-design.md`. WARDROBE button in the main
   menu and the pause menu. Everything free, purely cosmetic. 6 tabs: COLOUR 14 · EYES 12 · HATS 16 (15 + No Hat) ·
   OUTFITS 12 · EXTRAS 30 · FEET 10 (`src/player/cosmetics/Catalog.ts`). RANDOMISE / RESET / BACK (or Esc). The camera
   orbits the penguin (which turns to face you); the outfit is saved in the browser (`wu_outfit`). Main menu buttons
   slimmed so 7 fit on short screens. Tests 70/70; e2e/wardrobe.mjs (14 checks) + traps/pause/devmenu/summits pass.
-- **2026-11-18 (roles, v0.7)**: design `docs/superpowers/specs/2026-11-18-roles-design.md`. 8 roles in
+- **2026-11-18 (roles, v0.7)**: design `docs/design/specs/2026-11-18-roles-design.md`. 8 roles in
   `src/player/roles/Roles.ts` (data + numeric modifiers), chosen on a role screen after NEW GAME / GIVE UP, saved as
   `SaveData.role` (old saves → normal), best time per role. Traps call a role-aware `knockback()`; bouncy ledges and
   cutscenes still use `launch()`. Tests: every role can make all 296 jumps and can't land >2 ledges ahead (no new skips);

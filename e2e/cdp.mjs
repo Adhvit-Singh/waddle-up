@@ -1,5 +1,5 @@
 // Tiny headless-Edge driver over the Chrome DevTools Protocol (dev-only test helper, not part of the game).
-// usage: node .superpowers/cdp.mjs <scenario.mjs>
+// usage: node e2e/cdp.mjs <scenario.mjs>
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = 9333;
-const profile = path.resolve('.superpowers/edge-profile');
+const profile = path.resolve('e2e/.out/edge-profile');
 mkdirSync(profile, { recursive: true });
 const proc = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--use-angle=swiftshader',
   '--enable-unsafe-swiftshader', '--window-size=1280,720', '--autoplay-policy=no-user-gesture-required', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
@@ -43,7 +43,7 @@ const api = {
   async move(x, y) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); },
   async shot(name) {
     const r = await send('Page.captureScreenshot', { format: 'png' });
-    const file = path.resolve('.superpowers/shots', name + '.png');
+    const file = path.resolve('e2e/.out/shots', name + '.png');
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, Buffer.from(r.result.data, 'base64'));
     return file;

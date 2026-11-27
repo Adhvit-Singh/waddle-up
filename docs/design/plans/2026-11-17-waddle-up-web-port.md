@@ -1,6 +1,5 @@
 # Waddle Up Web Port: Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A faithful browser remake of the Unity game Waddle Up, runnable with `npm run dev` and buildable to static files with `npm run build`.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** three 0.187, @dimforge/rapier3d-compat 0.21, TypeScript 7, Vite 8. Tests use Node 26's built-in `node:test` plus native TS type-stripping, so nothing extra needs installing.
 
-**Spec:** `docs/2026-11-17-waddle-up-web-design.md`. The **source of truth for every number, string and behavior** is the Unity code at
+**Spec:** `docs/design/2026-11-17-waddle-up-web-design.md`. The **source of truth for every number, string and behavior** is the Unity code at
 `D:\UNity GAymes\AR VR  SHITTT\Assets\Game\Scripts\**\*.cs` (referred to below as `cs/…`). Port values verbatim.
 
 ## Global Constraints
