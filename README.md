@@ -1,23 +1,31 @@
-# Waddle Up (web)
+# Waddle Up
 
-*a penguin's worst day* — a game by **Adhvit**.
+[![CI](https://github.com/Adhvit-Singh/waddle-up/actions/workflows/ci.yml/badge.svg)](https://github.com/Adhvit-Singh/waddle-up/actions/workflows/ci.yml)
 
-A rage-bait climbing game in the browser: a clumsy penguin, a craggy spiral mountain, lots of random troll traps,
-two fake endings and an asteroid. Built with **Three.js + Rapier physics + TypeScript + Vite**. PC only (keyboard + mouse).
-Started as a remake of the Unity version; see [`CHANGELOG.md`](CHANGELOG.md) for every update since.
+*a penguin's worst day*, a game by **Adhvit**.
 
-## Run it on your computer
+**▶ Play it in your browser: https://waddleup.netlify.app** (PC, keyboard + mouse)
 
-You need **Node.js** (already installed: v26). Open this folder in **VS Code**, then open the terminal
-(**Ctrl + `**) and type:
+A rage-bait 3D climbing game: a clumsy penguin, a craggy spiral mountain, 20 kinds of troll traps,
+two fake endings and an asteroid. Built with **Three.js + Rapier physics + TypeScript + Vite**.
+It started as a remake of my Unity version; [`CHANGELOG.md`](CHANGELOG.md) lists every update since.
+
+## What's inside
+
+- **Physics-based movement** with Rapier: waddling, jumping, ledge grabs, knock-backs and wind gusts.
+- **A 20-stage mountain** with traps that fire at random, and checks that every jump is makeable for every role.
+- **8 penguin roles** with different trade-offs, and a cosmetic **wardrobe** saved in the browser.
+- **Save and continue** mid-climb, with rules that stop pause-and-quit cheating.
+- **Tests:** 91 unit tests (`node --test`) plus browser checks driven over the Chrome DevTools Protocol.
+
+## Run it locally
+
+Needs Node.js 24 or newer.
 
 ```bash
-npm install      # first time only (or after copying the folder to another PC)
-npm run dev      # starts the game at http://localhost:5173
+npm install
+npm run dev      # http://localhost:5173
 ```
-
-Open **http://localhost:5173** in Chrome or Edge. Keep the terminal open while you play.
-Code changes reload the page automatically. Press **Ctrl + C** in the terminal to stop.
 
 ## Playing
 
@@ -74,31 +82,6 @@ Browser checks in `e2e/`: `summits` (full game flow), `traps` (all 20 traps), `r
 (no pause-and-quit cheating), `pause`, `grab` (no skipping loops), `camera`, `bounce`, `devmenu`, `devmenu-esc`,
 `air-speed`, `look` / `perf` (screenshots, frame time).
 
-## Deploying (later)
+## Deploying
 
-`dist/` is a plain static website. On Vercel: import the Git repo, framework preset **Vite**,
-build command `npm run build`, output directory `dist`. (Netlify / GitHub Pages / Cloudflare Pages work the same way.)
-
-## Where things are
-
-| Want to change | File |
-|---|---|
-| Stage names, order, gimmicks, difficulty, colours | `src/core/StageData.ts` |
-| Mountain shape, tier widths, path, crags | `src/world/MountainData.ts` |
-| Move speed / jump height | `MOVE_SPEED`, `JUMP_V` in `src/world/MountainData.ts` |
-| Rocky ledge looks | `src/world/LedgeVisual.ts` |
-| Hills, forest, sky, fog, lighting | `src/world/WorldDecor.ts` · pines on the mountain: `src/world/Pines.ts` |
-| Grip time, stun threshold, accelerations | `src/player/PenguinController.ts` |
-| No-skip grab rule | `src/player/grabRule.ts` |
-| Roles (names, descriptions, numbers) | `src/player/roles/Roles.ts` |
-| Wardrobe items | `src/player/cosmetics/Catalog.ts` |
-| Trap chances, cooldown, weights, new traps | `src/trolls/TrapDirector.ts`, `src/trolls/TrapEffects.ts`, `src/trolls/Seagull.ts` |
-| Wind strength | `src/trolls/windStrength.ts` |
-| Control flips (timing, duration) | `src/trolls/ControlChaos.ts` |
-| Taunts, fake achievements | `src/trolls/Taunts.ts` |
-| Pause rules (Esc, RESUME dodging) | `src/core/pauseRules.ts` |
-| Saving / Continue | `src/core/SaveSystem.ts` |
-| Fake summits / asteroid ending | `src/sequences/SequenceDirector.ts` |
-| Sounds and music (all generated) | `src/audio/Synth.ts` |
-| Menus, HUD, role screen, wardrobe screen, credits | `src/ui/UIManager.ts` |
-| Developer menu (local only) | `src/dev/DevMenu.ts` |
+`dist/` is a plain static site. It is deployed on Netlify (`netlify.toml`): every push to `master` rebuilds the live game.
