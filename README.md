@@ -20,7 +20,7 @@ It started as a remake of my Unity version; [`CHANGELOG.md`](CHANGELOG.md) lists
 
 ## Run it locally
 
-Needs Node.js 24 or newer.
+Needs Node.js 26 (the same version Netlify builds with).
 
 ```bash
 npm install
