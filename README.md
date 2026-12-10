@@ -10,6 +10,11 @@ A rage-bait 3D climbing game: a clumsy penguin, a craggy spiral mountain, 20 kin
 two fake endings and an asteroid. Built with **Three.js + Rapier physics + TypeScript + Vite**.
 It started as a remake of my Unity version; [`CHANGELOG.md`](CHANGELOG.md) lists every update since.
 
+| | |
+|---|---|
+| ![Main menu](docs/images/menu.jpg) | ![Climbing the first stage](docs/images/gameplay.jpg) |
+| ![Choosing a penguin role](docs/images/roles.jpg) | ![Wardrobe](docs/images/wardrobe.jpg) |
+
 ## What's inside
 
 - **Physics-based movement** with Rapier: waddling, jumping, ledge grabs, knock-backs and wind gusts.
@@ -85,3 +90,8 @@ Browser checks in `e2e/`: `summits` (full game flow), `traps` (all 20 traps), `r
 ## Deploying
 
 `dist/` is a plain static site. It is deployed on Netlify (`netlify.toml`): every push to `master` rebuilds the live game.
+
+## License
+
+© Adhvit Singh. All rights reserved. The code is public so you can read it and play the game,
+but please don't copy or republish it without asking.
